@@ -1,0 +1,133 @@
+{
+  "schema_version": "secfl.benchmark_catalog.v1",
+  "tasks": {
+    "membership_inference": [
+      "privacy_attack"
+    ],
+    "privacy_defense": [
+      "privacy_attack",
+      "privacy_defense"
+    ],
+    "model_poisoning": [
+      "byzantine_attack",
+      "byzantine_defense"
+    ],
+    "feature_backdoor": [
+      "backdoor_attack",
+      "backdoor_defense"
+    ],
+    "classification": [
+      "other"
+    ]
+  },
+  "methods": [
+    {
+      "name": "none",
+      "backend": "feature",
+      "component": "baseline",
+      "tasks": [
+        "model_poisoning",
+        "feature_backdoor",
+        "membership_inference",
+        "privacy_defense",
+        "classification"
+      ],
+      "task_types": [
+        "byzantine_attack",
+        "byzantine_defense",
+        "backdoor_attack",
+        "backdoor_defense",
+        "privacy_attack",
+        "privacy_defense",
+        "other"
+      ]
+    },
+    {
+      "name": "sign_flip",
+      "backend": "feature",
+      "component": "attack",
+      "tasks": [
+        "model_poisoning"
+      ],
+      "task_types": [
+        "byzantine_attack"
+      ]
+    },
+    {
+      "name": "feature_patch",
+      "backend": "feature",
+      "component": "attack",
+      "tasks": [
+        "feature_backdoor"
+      ],
+      "task_types": [
+        "backdoor_attack"
+      ]
+    },
+    {
+      "name": "negative_loss",
+      "backend": "feature",
+      "component": "probe",
+      "tasks": [
+        "membership_inference"
+      ],
+      "task_types": [
+        "privacy_attack"
+      ]
+    },
+    {
+      "name": "gradient_clip",
+      "backend": "feature",
+      "component": "defense",
+      "tasks": [
+        "privacy_defense"
+      ],
+      "task_types": [
+        "privacy_attack",
+        "privacy_defense"
+      ]
+    },
+    {
+      "name": "gradient_noise",
+      "backend": "feature",
+      "component": "defense",
+      "tasks": [
+        "privacy_defense"
+      ],
+      "task_types": [
+        "privacy_attack",
+        "privacy_defense"
+      ]
+    },
+    {
+      "name": "update_clip",
+      "backend": "feature",
+      "component": "defense",
+      "tasks": [
+        "model_poisoning",
+        "feature_backdoor"
+      ],
+      "task_types": [
+        "byzantine_attack",
+        "byzantine_defense",
+        "backdoor_attack",
+        "backdoor_defense"
+      ]
+    },
+    {
+      "name": "trimmed_mean",
+      "backend": "feature",
+      "component": "defense",
+      "tasks": [
+        "model_poisoning",
+        "feature_backdoor"
+      ],
+      "task_types": [
+        "byzantine_attack",
+        "byzantine_defense",
+        "backdoor_attack",
+        "backdoor_defense"
+      ]
+    }
+  ]
+}

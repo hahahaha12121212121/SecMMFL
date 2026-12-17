@@ -1,0 +1,34 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "threads": 2,
+  "rounds": 3,
+  "clients": 5,
+  "clients_per_round": 5,
+  "local_epochs": 1,
+  "batch_size": 16,
+  "lr": 0.1,
+  "hidden": 16,
+  "dataset": {
+    "kind": "synthetic",
+    "classes": 3,
+    "image_dim": 8,
+    "text_dim": 6,
+    "train_size": 150,
+    "val_size": 45,
+    "test_size": 60
+  },
+  "partition": {
+    "kind": "iid",
+    "alpha": 0.5
+  },
+  "aggregator": {
+    "name": "fedavg"
+  },
+  "attack": {
+    "name": "none",
+    "malicious_fraction": 0.0
+  },
+  "save_checkpoint": true,
+  "evaluate_mia": true
+}

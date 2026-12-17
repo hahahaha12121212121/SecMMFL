@@ -1,0 +1,33 @@
+{
+  "schema_version": "secfl.benchmark.v1",
+  "task_type": "backdoor_attack",
+  "task": "feature_backdoor",
+  "method": {
+    "name": "feature_patch",
+    "params": {
+      "malicious_fraction": 0.2,
+      "target": 0,
+      "poison_rate": 0.5,
+      "modality": "image",
+      "width": 2,
+      "value": 6.0
+    }
+  },
+  "protocol": "configs/benchmark/protocols/feature_cpu.json",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "security": {
+    "privacy_probes": [
+      {
+        "name": "negative_loss"
+      }
+    ]
+  },
+  "baseline": {
+    "name": "none"
+  },
+  "comparison": "attack"
+}

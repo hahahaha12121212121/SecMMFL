@@ -1,0 +1,15 @@
+{
+  "schema_version": "secfl.benchmark.v1",
+  "task_type": "privacy_attack",
+  "task": "membership_inference",
+  "method": {
+    "name": "negative_loss"
+  },
+  "protocol": "configs/benchmark/protocols/feature_cpu.json",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "security": {}
+}

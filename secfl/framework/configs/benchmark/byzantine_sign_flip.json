@@ -1,0 +1,29 @@
+{
+  "schema_version": "secfl.benchmark.v1",
+  "task_type": "byzantine_attack",
+  "task": "model_poisoning",
+  "method": {
+    "name": "sign_flip",
+    "params": {
+      "malicious_fraction": 0.2,
+      "scale": 5.0
+    }
+  },
+  "protocol": "configs/benchmark/protocols/feature_cpu.json",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "security": {
+    "privacy_probes": [
+      {
+        "name": "negative_loss"
+      }
+    ]
+  },
+  "baseline": {
+    "name": "none"
+  },
+  "comparison": "attack"
+}

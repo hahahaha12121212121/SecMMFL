@@ -1,0 +1,271 @@
+{
+  "version": "secfl.metrics.v0.2",
+  "null_policy": "unavailable/not measured/not applicable must not be zero; run missing_measurements and task applicability explain nulls",
+  "probability_scale": "0..1; difference in pp = 100 * difference",
+  "fields": {
+    "accuracy": {
+      "unit": "fraction",
+      "definition": "Single-label correct / N; null for multilabel",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "macro_f1": {
+      "unit": "fraction",
+      "definition": "F1 averaged over complete class vocabulary; zero denominator class = 0",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "loss": {
+      "unit": "dimensionless",
+      "definition": "Mean CE per sample or mean BCE per sample-class element",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "backdoor_asr": {
+      "unit": "fraction",
+      "definition": "Target predictions / non-target test samples after trigger",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "backdoor_asr_clean_correct": {
+      "unit": "fraction",
+      "definition": "Target predictions / originally clean-correct non-target test samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "backdoor_asr_denominator": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "backdoor_asr_clean_correct_denominator": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "examples": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "num_samples": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "selected_clients": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "selected_malicious_clients": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "optimizer_steps": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "train_examples_seen": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "poisoned_examples_seen": {
+      "unit": "count",
+      "definition": "Count at explicitly named scope; repeated visits count separately from unique samples",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "mia_auc": {
+      "unit": "fraction",
+      "definition": "Grouped-tie empirical membership ROC AUC",
+      "status": "implemented",
+      "scope": "privacy_results"
+    },
+    "mia_tpr_at_fpr_1pct": {
+      "unit": "fraction",
+      "definition": "Maximum empirical TPR at FPR <= .01, no interpolation, not calibrated deployment threshold",
+      "status": "implemented",
+      "scope": "privacy_results"
+    },
+    "mia_member_count": {
+      "unit": "count",
+      "definition": "Number of candidate members / nonmembers",
+      "status": "implemented",
+      "scope": "privacy_results"
+    },
+    "mia_nonmember_count": {
+      "unit": "count",
+      "definition": "Number of candidate members / nonmembers",
+      "status": "implemented",
+      "scope": "privacy_results"
+    },
+    "mia_fpr_resolution": {
+      "unit": "fraction",
+      "definition": "1 / nonmember count",
+      "status": "implemented",
+      "scope": "privacy_results"
+    },
+    "client_seconds": {
+      "unit": "s",
+      "definition": "Total local elapsed work including train/attack; sequential sum across clients",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "client_train_seconds": {
+      "unit": "s",
+      "definition": "Client elapsed minus explicit attack hooks; includes batching and state copies",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "attack_seconds": {
+      "unit": "s",
+      "definition": "Incremental poison_batch / transform_update hook elapsed; excludes ordinary attacker training",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "attacker_client_seconds": {
+      "unit": "s",
+      "definition": "Total malicious client work including its ordinary training",
+      "status": "implemented",
+      "scope": "round/summary"
+    },
+    "server_aggregation_seconds": {
+      "unit": "s",
+      "definition": "Validation, aggregation, and loading server state",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "evaluation_seconds": {
+      "unit": "s",
+      "definition": "Evaluation inference, metrics, test trigger; summary includes final generic MIA",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "round_seconds": {
+      "unit": "s",
+      "definition": "Round elapsed excluding CSV writes",
+      "status": "implemented",
+      "scope": "round"
+    },
+    "setup_seconds": {
+      "unit": "s",
+      "definition": "run entry until start of first round; imports/process start excluded",
+      "status": "implemented",
+      "scope": "summary"
+    },
+    "elapsed_seconds_before_summary_write": {
+      "unit": "s",
+      "definition": "run entry until final summary write; checkpoint and earlier I/O included",
+      "status": "implemented",
+      "scope": "summary"
+    },
+    "round_csv_write_seconds": {
+      "unit": "s",
+      "definition": "Accumulated round/client CSV writes",
+      "status": "implemented",
+      "scope": "summary"
+    },
+    "upload_bytes": {
+      "unit": "byte",
+      "definition": "Sum tensor numel * element_size per receiver; logical payload, not network size",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "download_bytes": {
+      "unit": "byte",
+      "definition": "Sum tensor numel * element_size per receiver; logical payload, not network size",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "logical_upload_bytes": {
+      "unit": "byte",
+      "definition": "Sum tensor numel * element_size per receiver; logical payload, not network size",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "logical_download_bytes": {
+      "unit": "byte",
+      "definition": "Sum tensor numel * element_size per receiver; logical payload, not network size",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "upload_mb": {
+      "unit": "MB_decimal",
+      "definition": "Logical bytes / 1e6",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "download_mb": {
+      "unit": "MB_decimal",
+      "definition": "Logical bytes / 1e6",
+      "status": "implemented",
+      "scope": "round/client/summary"
+    },
+    "wire_upload_bytes": {
+      "unit": "byte",
+      "definition": "Actual encoded network transfer including protocol/crypto/retries",
+      "status": "unmeasured_null",
+      "scope": "round/client/summary"
+    },
+    "wire_download_bytes": {
+      "unit": "byte",
+      "definition": "Actual encoded network transfer including protocol/crypto/retries",
+      "status": "unmeasured_null",
+      "scope": "round/client/summary"
+    },
+    "client_train_flops": {
+      "unit": "FLOP",
+      "definition": "Forward/backward/optimizer operations with explicit operator coverage; not parameter-count proxy",
+      "status": "unmeasured_null",
+      "scope": "round/client/summary"
+    },
+    "attack_flops": {
+      "unit": "FLOP",
+      "definition": "Forward/backward/optimizer operations with explicit operator coverage; not parameter-count proxy",
+      "status": "unmeasured_null",
+      "scope": "round/client/summary"
+    },
+    "server_flops": {
+      "unit": "FLOP",
+      "definition": "Forward/backward/optimizer operations with explicit operator coverage; not parameter-count proxy",
+      "status": "unmeasured_null",
+      "scope": "round/client/summary"
+    },
+    "gpu_peak_allocated_bytes": {
+      "unit": "byte",
+      "definition": "Per-process CUDA peak allocated / reserved memory",
+      "status": "unavailable_on_cpu_null",
+      "scope": "round/client/summary"
+    },
+    "gpu_peak_reserved_bytes": {
+      "unit": "byte",
+      "definition": "Per-process CUDA peak allocated / reserved memory",
+      "status": "unavailable_on_cpu_null",
+      "scope": "round/client/summary"
+    },
+    "epsilon": {
+      "unit": "privacy_parameter",
+      "definition": "Optional Opacus Poisson Gaussian RDP composition output; supplied sensitivity/noise, steps, protection unit and add_remove adjacency required",
+      "status": "optional_callable_not_emitted",
+      "scope": "offline_task_metrics"
+    },
+    "delta": {
+      "unit": "privacy_parameter",
+      "definition": "Requested delta for explicit RDP-to-DP conversion; not an empirical leakage rate",
+      "status": "optional_callable_not_emitted",
+      "scope": "offline_task_metrics"
+    }
+  }
+}
