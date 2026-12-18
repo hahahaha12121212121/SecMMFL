@@ -1,10 +1,24 @@
 # Evaluation guide
 
-[SecMMFL](../README.md) · [Reading list](../survey/README.md) · [Method catalog](../secfl/framework/benchmarks/catalog.json)
+[SecMMFL](../README.md) · [Paper index](../survey/README.md) · [Method catalog](../secfl/framework/benchmarks/catalog.json)
+
+## Comparison criteria
+
+Start by identifying the claim being evaluated. A privacy result depends on what the observer sees. An integrity result depends on what the attacker can change. An ownership claim depends on the evidence available to the verifier.
+
+| Dimension | What to record |
+| --- | --- |
+| Participants and stage | Who observes or acts, and whether the action occurs during training, aggregation, inference, or after release |
+| Modality relationships | Which modalities each client holds, how records are paired, and where fusion occurs |
+| Visibility and control | Access to inputs, labels, predictions, gradients, individual updates, or aggregates, and which of these can be changed |
+| Assumptions and resources | Auxiliary data, trusted parties, collusion assumptions, client participation, and communication budget |
+| Evidence | Evaluation population, denominators, utility, uncertainty across seeds, and the cost of each check |
+
+For example, a detector that inspects individual updates relies on a different observation from a verifier that sees only an aggregate. Report the information disclosed by each check alongside detection rates and false rejections. For multimodal predictions, record which branches contribute to each measurement and report branch and fused outcomes separately when available.
 
 ## The shared protocol
 
-All four examples use the [same CPU protocol](../secfl/framework/configs/benchmark/protocols/feature_cpu.json). They generate paired image and text vectors from class centers with independent noise. The [classifier](../secfl/framework/src/models.py) maps each vector to a 16-dimensional hidden representation, concatenates the two, and predicts one of three classes.
+All four examples use the [same feature protocol](../secfl/framework/configs/benchmark/protocols). They generate paired image and text vectors from class centers with independent noise. The [classifier](../secfl/framework/src/models.py) maps each vector to a 16-dimensional hidden representation, concatenates the two, and predicts one of three classes.
 
 | Parameter | Setting |
 | --- | --- |

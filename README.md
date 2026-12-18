@@ -1,35 +1,24 @@
 # SecMMFL
 
-**Security in Multimodal Federated Learning**
+**Security and Privacy in Multimodal Federated Learning**
 
-[Quick start](#quick-start) · [Experiments](#experiments) · [Method index](#method-index) · [Reading list](survey/README.md) · [Evaluation guide](docs/evaluation.md)
+[Research areas](#research-areas) · [Paper index](survey/README.md) · [Experiments](#experiments) · [Quick start](#quick-start) · [Evaluation guide](docs/evaluation.md)
 
-SecMMFL brings together a **curated reading list** and a **CPU benchmark** for studying security in multimodal federated learning. The benchmark uses paired image and text features to explore model poisoning, feature backdoors, and membership inference.
+SecMMFL is the research framework accompanying our survey on security and privacy in multimodal federated learning. It connects threat models, attacks, and defenses with evaluation protocols for comparing methods under the same assumptions.
 
-Start with the [research papers](survey/README.md) to compare threat models, or run one of the [four examples](#experiments) to see how a specific change affects a federated classifier. All examples use synthetic inputs and require no external datasets or model weights.
+What can a participant learn from a shared update? How can a change to one modality affect a fused prediction? Which checks remain possible when individual updates are hidden? These questions guide the [paper index](survey/README.md) and the [comparison criteria](docs/evaluation.md#comparison-criteria).
 
-## Quick start
+## Research areas
 
-**How does robust aggregation change accuracy under the same attack?** Compare FedAvg and a coordinate-wise trimmed mean with one of five clients reversing its update. Each pair uses the same data split, initialization, and client schedule.
-
-Use Python 3.10–3.12 in a virtual environment. Run these commands from the repository root.
-
-```bash
-cd secfl/framework
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements.txt
-python main.py --verify-smoke --config configs/benchmark/byzantine_trimmed_mean.json
-```
-
-On Windows PowerShell, replace the activation line with `./.venv/Scripts/Activate.ps1`. To inspect the experiment before installing PyTorch, run `python main.py --list-benchmark` or use `--validate-only` in place of `--verify-smoke`.
-
-The command prints a results directory. In `metrics.csv`, look for the `accuracy` row under `paired_candidate_minus_baseline`. Multiply its mean by 100 to get the change in **percentage points**. A positive value favors the trimmed mean in this example. [See the full protocol and output guide](docs/evaluation.md).
+| Protection objective | Topics covered in the survey |
+| --- | --- |
+| [Data privacy](survey/README.md#data-privacy) | Membership and property inference, input and label recovery, selective sharing, differential privacy, and secure aggregation |
+| [Model integrity and robustness](survey/README.md#model-integrity-and-robustness) | Poisoning, cross-modal backdoors, evasion at inference time, and robust aggregation |
+| [Protocol, system, and model ownership security](survey/README.md#protocol-system-and-model-ownership-security) | Trust in participants, auditable collaboration, update verification, ownership verification, and tracing |
 
 ## Experiments
 
-Select a configuration below and pass its path relative to `secfl/framework` to `--config`.
+The examples use paired synthetic image and text features. Choose a research question below to inspect its threat model and configuration. Paired runs share a data split, model initialization, and client schedule for each seed.
 
 | Research question | Configuration | What to measure |
 | --- | --- | --- |
@@ -37,6 +26,24 @@ Select a configuration below and pass its path relative to `secfl/framework` to 
 | Does trimming extreme updates improve robustness? | [Trimmed mean vs. FedAvg](secfl/framework/configs/benchmark/byzantine_trimmed_mean.json) | Paired accuracy change under sign flips |
 | Can a patch in the image features steer a joint prediction? | [Single-modality backdoor](secfl/framework/configs/benchmark/backdoor_feature_patch.json) | Target success rate and clean accuracy |
 | Can prediction loss reveal training membership? | [Negative-loss probe](secfl/framework/configs/benchmark/privacy_negative_loss.json) | ROC AUC and true positive rate at a 1% false positive rate limit |
+
+## Quick start
+
+Compare FedAvg and a coordinate-wise trimmed mean when one of five clients reverses its update. The example generates its own features and requires no pretrained weights.
+
+Run the following commands from the repository root with Python 3.10–3.12.
+
+```bash
+cd secfl/framework
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py --verify-smoke --config configs/benchmark/byzantine_trimmed_mean.json
+```
+
+On Windows PowerShell, activate the environment with `./.venv/Scripts/Activate.ps1`. Use `python main.py --list-benchmark` to browse the catalog or replace `--verify-smoke` with `--validate-only` to inspect a configuration.
+
+In the results directory, open `metrics.csv`. The `accuracy` row in `paired_candidate_minus_baseline` gives the mean change from FedAvg to trimmed mean. Multiply by 100 to express the change in percentage points. The [evaluation guide](docs/evaluation.md) explains how to interpret the paired results.
 
 ## Method index
 
@@ -55,6 +62,4 @@ See the [catalog](secfl/framework/benchmarks/catalog.json) for compatible tasks 
 
 ## Research and citation
 
-The [reading list](survey/README.md) covers the broader literature, including prompt learning, ownership protection, and graph learning. The tables above describe the executable feature benchmark. Its synthetic examples illustrate the evaluation procedure and do not establish performance on real datasets.
-
-When reporting results, cite the papers behind the methods you use. Record the SecMMFL commit, configuration, protocol, and seeds so that others can reconstruct the comparison.
+For the broader literature, see the [survey index](survey/README.md). When reporting results, cite the original studies behind the methods you use and include the SecMMFL commit, configuration, protocol, and seeds.
